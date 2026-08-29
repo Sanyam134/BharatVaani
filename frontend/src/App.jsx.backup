@@ -1,0 +1,118 @@
+import { useState } from "react";
+import "./App.css";
+
+const API_URL = "http://localhost:8000";
+
+function App() {
+  const [text, setText] = useState("");
+  const [sourceLanguage, setSourceLanguage] = useState("en");
+  const [targetLanguage, setTargetLanguage] = useState("hi");
+  const [translatedText, setTranslatedText] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const translateText = async () => {
+    if (!text.trim()) {
+      setError("Please enter text.");
+      return;
+    }
+
+    setLoading(true);
+    setError("");
+    setTranslatedText("");
+
+    try {
+      const response = await fetch(
+        `${API_URL}/api/v1/translate/`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            source_language: sourceLanguage,
+            target_language: targetLanguage,
+            text: text,
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Translation failed");
+      }
+
+      const data = await response.json();
+
+      setTranslatedText(data.translated_text);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="container">
+      <h1>BharatVaani</h1>
+
+      <p>Indian Language Translation Platform</p>
+
+      <div className="language-row">
+        <select
+          value={sourceLanguage}
+          onChange={(e) => setSourceLanguage(e.target.value)}
+        >
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+          <option value="bn">Bengali</option>
+          <option value="gu">Gujarati</option>
+          <option value="mr">Marathi</option>
+          <option value="ta">Tamil</option>
+          <option value="te">Telugu</option>
+          <option value="kn">Kannada</option>
+          <option value="ml">Malayalam</option>
+          <option value="pa">Punjabi</option>
+        </select>
+
+        <span>→</span>
+
+        <select
+          value={targetLanguage}
+          onChange={(e) => setTargetLanguage(e.target.value)}
+        >
+          <option value="hi">Hindi</option>
+          <option value="en">English</option>
+          <option value="bn">Bengali</option>
+          <option value="gu">Gujarati</option>
+          <option value="mr">Marathi</option>
+          <option value="ta">Tamil</option>
+          <option value="te">Telugu</option>
+          <option value="kn">Kannada</option>
+          <option value="ml">Malayalam</option>
+          <option value="pa">Punjabi</option>
+        </select>
+      </div>
+
+      <textarea
+        placeholder="Enter text to translate..."
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+
+      <button onClick={translateText} disabled={loading}>
+        {loading ? "Translating..." : "Translate"}
+      </button>
+
+      {error && <div className="error">{error}</div>}
+
+      {translatedText && (
+        <div className="result">
+          <h2>Translation</h2>
+          <p>{translatedText}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;
