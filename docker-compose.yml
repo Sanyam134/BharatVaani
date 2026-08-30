@@ -23,6 +23,18 @@ services:
     networks:
       - bharatvaani
 
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: bharatvaani-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - bharatvaani
+
   postgres:
     image: postgres:16-alpine
     container_name: bharatvaani-postgres

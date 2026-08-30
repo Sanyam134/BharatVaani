@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 
-const API_URL = "http://localhost:8000";
+const API_URL = "/api";
 
 const LANGUAGE_OPTIONS = [
   { code: "en", name: "English", speechCode: "en-IN" },

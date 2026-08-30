@@ -12,10 +12,7 @@ class Settings(BaseSettings):
 
     redis_url: str = "redis://redis:6379/0"
 
-    database_url: str = (
-        "postgresql+asyncpg://"
-        "bharatvaani:password@postgres:5432/bharatvaani"
-    )
+    database_url: str
 
     model_config = SettingsConfigDict(
         env_file=".env",
